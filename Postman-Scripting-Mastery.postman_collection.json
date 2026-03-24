@@ -1,0 +1,94 @@
+{
+  "info": {
+    "_postman_id": "820bbbab-510f-4898-9a20-8d7dc63594df",
+    "name": "Postman-Scripting-Mastery",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "47177098",
+    "_collection_link": "https://go.postman.co/collection/47177098-820bbbab-510f-4898-9a20-8d7dc63594df?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Validate User ID 1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "//Status 200\r",
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "//Response time less than 400ms\r",
+              "pm.test(\"Response time is less than 400ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(400);\r",
+              "});\r",
+              "\r",
+              "//Response body contains the fields id, name, username and email\r",
+              "// Validate response body contains the fields id, name, username, and email\r",
+              "const response = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Response body contains the field 'id'\", function () {\r",
+              "    pm.expect(response).to.have.property('id');\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response body contains the field 'name'\", function () {\r",
+              "    pm.expect(response).to.have.property('name');\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response body contains the field 'username'\", function () {\r",
+              "    pm.expect(response).to.have.property('username');\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response body contains the field 'email'\", function () {\r",
+              "    pm.expect(response).to.have.property('email');\r",
+              "});\r",
+              "\r",
+              "// Validate that 'id' is a number\r",
+              "pm.test(\"Field 'id' is a number\", function () {\r",
+              "    pm.expect(response.id).to.be.a('number');\r",
+              "});\r",
+              "\r",
+              "// Validate that 'email' is a string\r",
+              "pm.test(\"Field 'email' is a string\", function () {\r",
+              "    pm.expect(response.email).to.be.a('string');\r",
+              "});\r",
+              "\r",
+              "// Validate that 'username' contains the string 'Bret'\r",
+              "pm.test(\"Field 'username' contains 'Bret'\", function () {\r",
+              "    pm.expect(response.username.toLowerCase()).to.include(\"bret\");\r",
+              "});\r",
+              "\r",
+              "// Validate that 'email' belongs to the domain '.biz'\r",
+              "pm.test(\"Field 'email' belongs to the domain '.biz'\", function () {\r",
+              "    pm.expect(response.email).to.match(/\\.biz$/);\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/users/1",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "users",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
